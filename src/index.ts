@@ -8,6 +8,8 @@ export {
   type A11yLevel,
 } from "./components/theme-provider";
 
+export { ThemeScript } from "./components/theme-script";
+
 export {
   companies,
   type Company,

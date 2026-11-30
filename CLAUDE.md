@@ -98,7 +98,7 @@ Three setup changes the consumer **must** make:
    @import "@tfradet/design-system/styles.css";
    @source "../../node_modules/@tfradet/design-system/dist";
    ```
-3. **Font variables + provider** in `src/app/layout.tsx`: import `fontVariables` and `ThemeProvider` from the package, spread `fontVariables` on `<html>`, set `data-theme`/`data-company`/`data-density`/`data-a11y` attributes, wrap children with `<ThemeProvider>` using matching `default*` props.
+3. **Font variables + provider** in `src/app/layout.tsx`: import `fontVariables` and `ThemeProvider` from the package, spread `fontVariables` on `<html>`, set `data-theme`/`data-company`/`data-density`/`data-a11y` attributes, render `<ThemeScript />` (from `@tfradet/design-system/theme-script`) inside `<head>` so saved choices apply before first paint, wrap children with `<ThemeProvider>` using matching `default*` props.
 
 If a new component lands in the design-system that uses utility classes not already used elsewhere in the package, the consumer's existing `@source` directive picks them up automatically on next build. No manual work.
 

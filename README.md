@@ -59,6 +59,7 @@ Path is relative to the CSS file's location. If your globals.css is at `src/app/
 ```tsx
 import { fontVariables } from "@tfradet/design-system/fonts";
 import { ThemeProvider } from "@tfradet/design-system/provider";
+import { ThemeScript } from "@tfradet/design-system/theme-script";
 import "./globals.css";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -72,6 +73,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-a11y="aaa"
       suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <ThemeProvider
           defaultMode="system"
