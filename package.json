@@ -25,6 +25,10 @@
       "types": "./dist/components/theme-provider.d.ts",
       "default": "./dist/components/theme-provider.js"
     },
+    "./theme-script": {
+      "types": "./dist/components/theme-script.d.ts",
+      "default": "./dist/components/theme-script.js"
+    },
     "./fonts": {
       "types": "./dist/lib/fonts.d.ts",
       "default": "./dist/lib/fonts.js"

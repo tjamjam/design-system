@@ -1,5 +1,6 @@
 // Barrel exports for consumers of @tfradet/design-system.
 export { ThemeProvider, useBrand, } from "./components/theme-provider";
+export { ThemeScript } from "./components/theme-script";
 export { companies, } from "./lib/companies";
 export { fontOptions, } from "./lib/font-options";
 export * as fonts from "./lib/fonts";
