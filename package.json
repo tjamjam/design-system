@@ -55,7 +55,7 @@
     }
   },
   "scripts": {
-    "dev": "PORT=3031 next dev",
+    "dev": "next dev -p 3031",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",

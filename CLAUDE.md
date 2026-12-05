@@ -67,7 +67,7 @@ public/r/*.json                     built registry items (from `npm run registry
 
 ## Commands
 
-- `npm run dev`, dev server on :3031 (`PORT=3031 npm run dev`)
+- `npm run dev`, dev server on :3031 (`next dev -p 3031`, works on Windows too)
 - `npm run extract:brand <url>`, prints JSON snippet + CSS block for seeding a new Company
 - `npm run lint:tells <url...>`, reports design tells (eyebrows, left stripes, arrow links, one-colored-word headings) on rendered pages. Needs Python Playwright + Edge. Report only, always exits 0
 - `npm run registry:build`, generates `public/r/*.json` from `registry.json`
