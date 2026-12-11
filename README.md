@@ -129,11 +129,13 @@ For status UI, always use the `-fg` / `-bg` derived tokens (not the base). They 
 
 ```bash
 npm run dev              # playground on :3031
-npm run build            # Next build of the playground
+npm run build            # registry:build, then Next build of the playground
 npm run build:pkg        # Emit dist/ for package consumers
 npm run registry:build   # Emit public/r/*.json for the shadcn CLI
 npm run extract:brand <url>   # Extract a 5-color palette from a URL
 ```
+
+Themes installed through the shadcn CLI include the base status colors (`--success`, `--warning`, `--info`, `--destructive`) but not the derived `-fg` / `-bg` / `-border` tokens. Those are defined in `src/app/globals.css`, so copy them from there if you need them.
 
 ## Release workflow
 
