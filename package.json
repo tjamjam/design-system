@@ -56,7 +56,7 @@
   },
   "scripts": {
     "dev": "next dev -p 3031",
-    "build": "next build --webpack",
+    "build": "npm run registry:build && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "registry:build": "shadcn build",

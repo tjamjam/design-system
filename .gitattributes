@@ -1,0 +1,2 @@
+# shadcn build embeds these verbatim into public/r, so line endings must match across platforms
+registry/themes/*.css text eol=lf
