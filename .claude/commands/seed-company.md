@@ -12,7 +12,7 @@ Extract brand colors from a URL and wire them into the design system as a new Co
    ```
    If it errors with "Could not determine primary color", stop and ask the user for a fallback hex. Otherwise capture the output — it contains a `companies.ts entry` JSON block and a `globals.css block` CSS block.
 
-2. **Parse the slug.** The JSON's `key` field is the slug (e.g. `stripe`). The CSS block's selector is `[data-company="<slug>"]`. These must match.
+2. **Parse the slug.** The JSON's `key` field is the slug (e.g. `stripe`). The CSS block's selectors are `html[data-company="<slug>"]` and `html.dark[data-company="<slug>"]`. The slugs must match.
 
 3. **Update `src/lib/companies.ts`:**
    - Add the new slug to the `CompanyKey` union (keep alphabetical within the existing order is fine but not required).

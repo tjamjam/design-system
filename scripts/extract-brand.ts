@@ -12,6 +12,7 @@ import * as cheerio from "cheerio";
 import { colord, extend } from "colord";
 import a11yPlugin from "colord/plugins/a11y";
 import namesPlugin from "colord/plugins/names";
+import { renderCompanyCss } from "./company-css";
 
 extend([namesPlugin, a11yPlugin]);
 
@@ -501,32 +502,7 @@ function renderSnippet(result: ExtractResult) {
     font: result.font,
   };
 
-  const cssBlock = `[data-company="${key}"] {
-  --chart-1: ${light.chart[0]};
-  --chart-2: ${light.chart[1]};
-  --chart-3: ${light.chart[2]};
-  --chart-4: ${light.chart[3]};
-  --chart-5: ${light.chart[4]};
-  --primary: var(--chart-1);
-  --primary-foreground: ${light.primaryForeground};
-  --accent: ${light.accent};
-  --accent-foreground: ${light.accentForeground};
-  --ring: var(--chart-1);${
-    result.font
-      ? `\n  --font-sans: var(--font-${result.font});\n  --font-heading: var(--font-${result.font});`
-      : ""
-  }
-}
-.dark[data-company="${key}"] {
-  --chart-1: ${dark.chart[0]};
-  --chart-2: ${dark.chart[1]};
-  --chart-3: ${dark.chart[2]};
-  --chart-4: ${dark.chart[3]};
-  --chart-5: ${dark.chart[4]};
-  --primary-foreground: ${dark.primaryForeground};
-  --accent: ${dark.accent};
-  --accent-foreground: ${dark.accentForeground};
-}`;
+  const cssBlock = renderCompanyCss(key, light, dark, result.font);
 
   console.log("");
   console.log("Extraction debug");
