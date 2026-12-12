@@ -128,13 +128,13 @@ html[data-company="ibm"] {
   --font-heading: var(--font-ibm-plex-sans);
 }
 html.dark[data-company="ibm"] {
-  --chart-1: #8a3ffc;
+  --chart-1: #a56eff;
   --chart-2: #33b1ff;
   --chart-3: #007d79;
   --chart-4: #ff7eb6;
   --chart-5: #fa4d56;
   --primary: var(--chart-1);
-  --primary-foreground: #ffffff;
+  --primary-foreground: #1c0f30;
   --accent: #2a1f5c;
   --accent-foreground: #d4bbff;
   --ring: var(--chart-1);
