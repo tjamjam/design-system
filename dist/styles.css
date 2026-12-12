@@ -43,8 +43,8 @@
   --warning: #b28600;
   --info: #0f62fe;
 
-  /* IBM Red 60 */
-  --destructive: #da1e28;
+  /* IBM Red 60, darkened so text-destructive reads on its own tint */
+  --destructive: #c51b23;
 
   --border: #c6c6c6;
   --input: #c6c6c6;
@@ -101,7 +101,7 @@
   --warning: #f1c21b;
   --info: #78a9ff;
 
-  --destructive: #fa4d56;
+  --destructive: #fb6168;
 
   --border: #393939;
   --input: #525252;
@@ -156,7 +156,7 @@
   --warning: #b36b00;
   --info: #0070f3;
 
-  --destructive: #e00;
+  --destructive: #d60000;
 
   --border: #eaeaea;
   --input: #eaeaea;
@@ -257,7 +257,7 @@
   --secondary-foreground: #1f1f22;
 
   --muted: #f1f1f3;
-  --muted-foreground: #71717a;
+  --muted-foreground: #6c6c76;
 
   --accent: #ebeafe;
   --accent-foreground: #4c3dc9;
@@ -266,7 +266,7 @@
   --warning: #c28a00;
   --info: #4c58b9;
 
-  --destructive: #eb5757;
+  --destructive: #cc1818;
 
   --border: #e6e6e8;
   --input: #e6e6e8;
@@ -320,7 +320,7 @@
   --warning: #f5d77a;
   --info: #8b93e6;
 
-  --destructive: #f07178;
+  --destructive: #f17a7f;
 
   --border: #2e2e33;
   --input: #3a3a40;
@@ -466,13 +466,13 @@ html[data-company="ibm"] {
   --font-heading: var(--font-ibm-plex-sans);
 }
 html.dark[data-company="ibm"] {
-  --chart-1: #8a3ffc;
+  --chart-1: #a56eff;
   --chart-2: #33b1ff;
   --chart-3: #007d79;
   --chart-4: #ff7eb6;
   --chart-5: #fa4d56;
   --primary: var(--chart-1);
-  --primary-foreground: #ffffff;
+  --primary-foreground: #1c0f30;
   --accent: #2a1f5c;
   --accent-foreground: #d4bbff;
   --ring: var(--chart-1);
