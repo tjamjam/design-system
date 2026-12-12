@@ -62,6 +62,7 @@
     "registry:build": "shadcn build",
     "extract:brand": "tsx scripts/extract-brand.ts",
     "lint:tells": "python scripts/lint_tells.py",
+    "scan:drift": "tsx scripts/scan-drift.ts",
     "build:pkg": "tsc -p tsconfig.build.json && node scripts/bundle-styles.mjs",
     "prepare": "npm run build:pkg",
     "test": "vitest run",
