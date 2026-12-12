@@ -21,7 +21,7 @@
   --secondary-foreground: #1f1f22;
 
   --muted: #f1f1f3;
-  --muted-foreground: #71717a;
+  --muted-foreground: #6c6c76;
 
   --accent: #ebeafe;
   --accent-foreground: #4c3dc9;
@@ -30,7 +30,7 @@
   --warning: #c28a00;
   --info: #4c58b9;
 
-  --destructive: #eb5757;
+  --destructive: #cc1818;
 
   --border: #e6e6e8;
   --input: #e6e6e8;
@@ -84,7 +84,7 @@
   --warning: #f5d77a;
   --info: #8b93e6;
 
-  --destructive: #f07178;
+  --destructive: #f17a7f;
 
   --border: #2e2e33;
   --input: #3a3a40;

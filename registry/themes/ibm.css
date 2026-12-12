@@ -33,8 +33,8 @@
   --warning: #b28600;
   --info: #0f62fe;
 
-  /* IBM Red 60 */
-  --destructive: #da1e28;
+  /* IBM Red 60, darkened so text-destructive reads on its own tint */
+  --destructive: #c51b23;
 
   --border: #c6c6c6;
   --input: #c6c6c6;
@@ -91,7 +91,7 @@
   --warning: #f1c21b;
   --info: #78a9ff;
 
-  --destructive: #fa4d56;
+  --destructive: #fb6168;
 
   --border: #393939;
   --input: #525252;
