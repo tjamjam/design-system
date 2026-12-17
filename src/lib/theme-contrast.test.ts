@@ -79,6 +79,11 @@ function tint(color: string, alpha: number, base: string): string {
   return colord({ r: blend("r"), g: blend("g"), b: blend("b") }).toHex();
 }
 
+// Same default percentage as --color-primary-hover in globals.css.
+const PRIMARY_HOVER_MIX = Number(
+  globals.match(/--color-primary-hover: color-mix\(.+var\(--primary-hover-amount, (\d+)%\)\);/)?.[1] ?? NaN,
+) / 100;
+
 const companies = [
   "none",
   ...[...globals.matchAll(/^html\[data-company="([\w-]+)"\] \{/gm)].map((m) => m[1]),
@@ -103,13 +108,45 @@ function pairs(t: Tokens, mode: Mode): Pair[] {
     ["sidebar accent text", c("--sidebar-accent-foreground"), c("--sidebar-accent"), TEXT],
     ["link text (text-primary)", c("--primary"), c("--background"), TEXT],
     ["primary button edge", c("--primary"), c("--background"), UI],
+  ];
+
+  // Interactive states of Button and Badge (src/components/ui/{button,badge}.tsx).
+  const bg = c("--background");
+  const dark = mode === "dark";
+  const hoverToward = c("--primary-hover-toward") ?? c("--foreground");
+  const hoverAmount = c("--primary-hover-amount") ? parseFloat(c("--primary-hover-amount")) / 100 : PRIMARY_HOVER_MIX;
+  const primaryHover = mixOklab(c("--primary"), hoverToward, hoverAmount);
+  const destructive = derivedFg(mode, "destructive");
+  const destructiveFg = mixOklab(c("--destructive"), destructive.toward, destructive.weight);
+  list.push(
+    ["primary button hover text", c("--primary-foreground"), primaryHover, TEXT],
+    ["secondary button hover text", c("--secondary-foreground"), tint(c("--secondary"), 0.8, bg), TEXT],
     [
-      "destructive button text",
-      c("--destructive"),
-      tint(c("--destructive"), mode === "light" ? 0.1 : 0.2, c("--background")),
+      "outline button text",
+      c("--foreground"),
+      dark ? tint(c("--input"), 0.3, bg) : bg,
       TEXT,
     ],
-  ];
+    [
+      "outline button hover text",
+      c("--foreground"),
+      dark ? tint(c("--input"), 0.5, bg) : c("--muted"),
+      TEXT,
+    ],
+    ["ghost button hover text", c("--foreground"), dark ? tint(c("--muted"), 0.5, bg) : c("--muted"), TEXT],
+    ["destructive button text", destructiveFg, tint(c("--destructive"), dark ? 0.2 : 0.1, bg), TEXT],
+    ["destructive button hover text", destructiveFg, tint(c("--destructive"), dark ? 0.3 : 0.2, bg), TEXT],
+    ["destructive menu item", destructiveFg, c("--popover"), TEXT],
+    [
+      "destructive menu item focused",
+      destructiveFg,
+      tint(c("--destructive"), dark ? 0.2 : 0.1, c("--popover")),
+      TEXT,
+    ],
+    ["badge ghost hover text", c("--muted-foreground"), dark ? tint(c("--muted"), 0.5, bg) : c("--muted"), TEXT],
+    ["tooltip text", c("--background"), c("--foreground"), TEXT],
+  );
+
   for (const status of ["success", "warning", "info", "destructive"]) {
     const { toward, weight } = derivedFg(mode, status);
     const fg = mixOklab(c(`--${status}`), toward, weight);
@@ -118,6 +155,10 @@ function pairs(t: Tokens, mode: Mode): Pair[] {
   }
   return list;
 }
+
+it("reads the primary hover mix from globals.css", () => {
+  expect(PRIMARY_HOVER_MIX).toBe(0.15);
+});
 
 describe.each(["ibm", "vercel", "linear", "terrence"])("%s theme contrast", (theme) => {
   const css = readFileSync(`registry/themes/${theme}.css`, "utf8");

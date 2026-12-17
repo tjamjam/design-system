@@ -15,6 +15,9 @@
 
   --primary: #000000;
   --primary-foreground: #ffffff;
+  /* Primary is the text color, so hover moves toward mid gray instead (also safe under company overlays) */
+  --primary-hover-toward: #808080;
+  --primary-hover-amount: 35%;
 
   --secondary: #fafafa;
   --secondary-foreground: #000000;
