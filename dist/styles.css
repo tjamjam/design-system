@@ -349,7 +349,7 @@
 /* inlined from ../../registry/themes/terrence.css */
 /* ============================================================
    Terrence Theme
-   Warm neutrals, signal red (#d13629, darkened in OKLCH from #e74c3c to pass AA), Dolly Pro headings over Lexend body.
+   Neutrals tinted toward the brand red (OKLCH hue 30, chroma 0.012), signal red (#d13629, darkened in OKLCH from #e74c3c to pass AA), Dolly Pro headings over Lexend body.
    From tfradet.com. Dolly Pro is a licensed font and is not shipped
    here: a consumer that has it sets --font-dolly-pro, otherwise
    headings fall back to Spectral.
@@ -357,25 +357,25 @@
 
 [data-theme="terrence"] {
   --background: #ffffff;
-  --foreground: #1b1716;
+  --foreground: #1d1615;
 
   --card: #ffffff;
-  --card-foreground: #1b1716;
+  --card-foreground: #1d1615;
 
   --popover: #ffffff;
-  --popover-foreground: #1b1716;
+  --popover-foreground: #1d1615;
 
   --primary: #d13629;
   --primary-foreground: #ffffff;
 
-  --secondary: #f9f5f4;
-  --secondary-foreground: #1b1716;
+  --secondary: #fef3f1;
+  --secondary-foreground: #1d1615;
 
-  --muted: #f5f0ef;
-  --muted-foreground: #565251;
+  --muted: #f9efed;
+  --muted-foreground: #5a514f;
 
-  --accent: #f5f0ef;
-  --accent-foreground: #1b1716;
+  --accent: #f9efed;
+  --accent-foreground: #1d1615;
 
   --success: #198038;
   --warning: #b28600;
@@ -383,8 +383,8 @@
 
   --destructive: #a2191f;
 
-  --border: #e5e0e0;
-  --input: #d5d0cf;
+  --border: #e9dfdd;
+  --input: #d9cfcd;
   --ring: #d13629;
 
   /* IBM Design Language categorical palette */
@@ -396,13 +396,13 @@
 
   --radius: 0.5rem;
 
-  --sidebar: #f9f5f4;
-  --sidebar-foreground: #1b1716;
+  --sidebar: #fef3f1;
+  --sidebar-foreground: #1d1615;
   --sidebar-primary: #d13629;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f0ef;
-  --sidebar-accent-foreground: #1b1716;
-  --sidebar-border: #e5e0e0;
+  --sidebar-accent: #f9efed;
+  --sidebar-accent-foreground: #1d1615;
+  --sidebar-border: #e9dfdd;
   --sidebar-ring: #d13629;
 
   --font-sans: var(--font-lexend);
@@ -411,26 +411,26 @@
 }
 
 .dark[data-theme="terrence"] {
-  --background: #1b1716;
-  --foreground: #f9f5f4;
+  --background: #1d1615;
+  --foreground: #fef3f1;
 
-  --card: #211d1d;
-  --card-foreground: #f9f5f4;
+  --card: #241c1b;
+  --card-foreground: #fef3f1;
 
-  --popover: #211d1d;
-  --popover-foreground: #f9f5f4;
+  --popover: #241c1b;
+  --popover-foreground: #fef3f1;
 
   --primary: #ea4f3e;
-  --primary-foreground: #1b1716;
+  --primary-foreground: #1d1615;
 
-  --secondary: #211d1d;
-  --secondary-foreground: #f9f5f4;
+  --secondary: #241c1b;
+  --secondary-foreground: #fef3f1;
 
-  --muted: #282424;
-  --muted-foreground: #a5a0a0;
+  --muted: #2b2322;
+  --muted-foreground: #a99f9d;
 
-  --accent: #282424;
-  --accent-foreground: #f9f5f4;
+  --accent: #2b2322;
+  --accent-foreground: #fef3f1;
 
   --success: #42be65;
   --warning: #f1c21b;
@@ -438,8 +438,8 @@
 
   --destructive: #ff8389;
 
-  --border: #282424;
-  --input: #3f3b3b;
+  --border: #2b2322;
+  --input: #423a38;
   --ring: #ea4f3e;
 
   --chart-1: #33b1ff;
@@ -448,13 +448,13 @@
   --chart-4: #a56eff;
   --chart-5: #42be65;
 
-  --sidebar: #211d1d;
-  --sidebar-foreground: #f9f5f4;
+  --sidebar: #241c1b;
+  --sidebar-foreground: #fef3f1;
   --sidebar-primary: #ea4f3e;
-  --sidebar-primary-foreground: #1b1716;
-  --sidebar-accent: #282424;
-  --sidebar-accent-foreground: #f9f5f4;
-  --sidebar-border: #282424;
+  --sidebar-primary-foreground: #1d1615;
+  --sidebar-accent: #2b2322;
+  --sidebar-accent-foreground: #fef3f1;
+  --sidebar-border: #2b2322;
   --sidebar-ring: #ea4f3e;
 }
 
