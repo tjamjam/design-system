@@ -5,6 +5,7 @@
 @import "../../registry/themes/ibm.css";
 @import "../../registry/themes/vercel.css";
 @import "../../registry/themes/linear.css";
+@import "../../registry/themes/terrence.css";
 
 @custom-variant dark (&:is(.dark *));
 

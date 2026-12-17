@@ -41,6 +41,19 @@
           "target": "app/themes/linear.css"
         }
       ]
+    },
+    {
+      "name": "theme-terrence",
+      "type": "registry:theme",
+      "title": "Terrence theme",
+      "description": "Warm neutrals, signal red, Dolly Pro or Spectral headings over Lexend.",
+      "files": [
+        {
+          "path": "registry/themes/terrence.css",
+          "type": "registry:theme",
+          "target": "app/themes/terrence.css"
+        }
+      ]
     }
   ]
 }

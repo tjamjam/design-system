@@ -13,6 +13,7 @@ const brandLabels = {
     ibm: "IBM",
     vercel: "Vercel",
     linear: "Linear",
+    terrence: "Terrence",
 };
 const densityLabels = {
     compact: "Compact",

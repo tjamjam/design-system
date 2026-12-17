@@ -119,7 +119,7 @@ function pairs(t: Tokens, mode: Mode): Pair[] {
   return list;
 }
 
-describe.each(["ibm", "vercel", "linear"])("%s theme contrast", (theme) => {
+describe.each(["ibm", "vercel", "linear", "terrence"])("%s theme contrast", (theme) => {
   const css = readFileSync(`registry/themes/${theme}.css`, "utf8");
 
   describe.each(companies)("company %s", (company) => {

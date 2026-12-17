@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-terrence",
+  "title": "Terrence theme",
+  "description": "Warm neutrals, signal red, Dolly Pro or Spectral headings over Lexend.",
+  "files": [
+    {
+      "path": "registry/themes/terrence.css",
+      "content": "/* ============================================================\n   Terrence Theme\n   Warm neutrals, signal red (#d13629, darkened in OKLCH from #e74c3c to pass AA), Dolly Pro headings over Lexend body.\n   From tfradet.com. Dolly Pro is a licensed font and is not shipped\n   here: a consumer that has it sets --font-dolly-pro, otherwise\n   headings fall back to Spectral.\n   ============================================================ */\n\n[data-theme=\"terrence\"] {\n  --background: #ffffff;\n  --foreground: #1b1716;\n\n  --card: #ffffff;\n  --card-foreground: #1b1716;\n\n  --popover: #ffffff;\n  --popover-foreground: #1b1716;\n\n  --primary: #d13629;\n  --primary-foreground: #ffffff;\n\n  --secondary: #f9f5f4;\n  --secondary-foreground: #1b1716;\n\n  --muted: #f5f0ef;\n  --muted-foreground: #565251;\n\n  --accent: #f5f0ef;\n  --accent-foreground: #1b1716;\n\n  --success: #198038;\n  --warning: #b28600;\n  --info: #0f62fe;\n\n  --destructive: #a2191f;\n\n  --border: #e5e0e0;\n  --input: #d5d0cf;\n  --ring: #d13629;\n\n  /* IBM Design Language categorical palette */\n  --chart-1: #1192e8;\n  --chart-2: #9f1853;\n  --chart-3: #005d5d;\n  --chart-4: #6929c4;\n  --chart-5: #198038;\n\n  --radius: 0.5rem;\n\n  --sidebar: #f9f5f4;\n  --sidebar-foreground: #1b1716;\n  --sidebar-primary: #d13629;\n  --sidebar-primary-foreground: #ffffff;\n  --sidebar-accent: #f5f0ef;\n  --sidebar-accent-foreground: #1b1716;\n  --sidebar-border: #e5e0e0;\n  --sidebar-ring: #d13629;\n\n  --font-sans: var(--font-lexend);\n  --font-heading: var(--font-dolly-pro, var(--font-spectral));\n  --font-mono: var(--font-geist-mono);\n}\n\n.dark[data-theme=\"terrence\"] {\n  --background: #1b1716;\n  --foreground: #f9f5f4;\n\n  --card: #211d1d;\n  --card-foreground: #f9f5f4;\n\n  --popover: #211d1d;\n  --popover-foreground: #f9f5f4;\n\n  --primary: #ea4f3e;\n  --primary-foreground: #1b1716;\n\n  --secondary: #211d1d;\n  --secondary-foreground: #f9f5f4;\n\n  --muted: #282424;\n  --muted-foreground: #a5a0a0;\n\n  --accent: #282424;\n  --accent-foreground: #f9f5f4;\n\n  --success: #42be65;\n  --warning: #f1c21b;\n  --info: #78a9ff;\n\n  --destructive: #ff8389;\n\n  --border: #282424;\n  --input: #3f3b3b;\n  --ring: #ea4f3e;\n\n  --chart-1: #33b1ff;\n  --chart-2: #ff7eb6;\n  --chart-3: #08bdba;\n  --chart-4: #a56eff;\n  --chart-5: #42be65;\n\n  --sidebar: #211d1d;\n  --sidebar-foreground: #f9f5f4;\n  --sidebar-primary: #ea4f3e;\n  --sidebar-primary-foreground: #1b1716;\n  --sidebar-accent: #282424;\n  --sidebar-accent-foreground: #f9f5f4;\n  --sidebar-border: #282424;\n  --sidebar-ring: #ea4f3e;\n}\n",
+      "type": "registry:theme",
+      "target": "app/themes/terrence.css"
+    }
+  ],
+  "type": "registry:theme"
+}

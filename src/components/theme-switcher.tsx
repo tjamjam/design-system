@@ -26,6 +26,7 @@ const brandLabels: Record<Brand, string> = {
   ibm: "IBM",
   vercel: "Vercel",
   linear: "Linear",
+  terrence: "Terrence",
 };
 
 const densityLabels: Record<Density, string> = {

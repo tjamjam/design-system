@@ -9,7 +9,7 @@ export const STORAGE_KEYS = {
   a11y: "design-system:a11y",
 } as const;
 
-export const BRANDS = ["ibm", "vercel", "linear"] as const;
+export const BRANDS = ["ibm", "vercel", "linear", "terrence"] as const;
 export const DENSITIES = ["compact", "default", "comfortable"] as const;
 export const A11Y_LEVELS = ["none", "aa", "aaa"] as const;
 

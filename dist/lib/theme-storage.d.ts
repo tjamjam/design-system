@@ -5,7 +5,7 @@ export declare const STORAGE_KEYS: {
     readonly company: "design-system:company";
     readonly a11y: "design-system:a11y";
 };
-export declare const BRANDS: readonly ["ibm", "vercel", "linear"];
+export declare const BRANDS: readonly ["ibm", "vercel", "linear", "terrence"];
 export declare const DENSITIES: readonly ["compact", "default", "comfortable"];
 export declare const A11Y_LEVELS: readonly ["none", "aa", "aaa"];
 export type ThemeAxis = keyof typeof STORAGE_KEYS;
