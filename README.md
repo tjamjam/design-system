@@ -2,7 +2,7 @@
 
 Themeable Next.js component library with five orthogonal axes:
 
-- **Brand** (`data-theme`): IBM, Vercel, Linear. Controls feel: radius, fonts, full palette.
+- **Brand** (`data-theme`): IBM, Vercel, Linear, Terrence. Controls feel: radius, fonts, full palette.
 - **Company** (`data-company`): scraped company palettes (chart-1..5 + primary). Can be added via `npm run extract:brand <url>`.
 - **Font** (`data-font`): override `--font-sans` globally from a curated Google-fonts list.
 - **Density** (`data-density`): compact, default, comfortable. Adjusts control heights.

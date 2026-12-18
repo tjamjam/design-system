@@ -11,7 +11,7 @@ import {
 } from "../lib/a11y-chart-palette";
 import { readStored, STORAGE_KEYS } from "../lib/theme-storage";
 
-export type Brand = "ibm" | "vercel" | "linear";
+export type Brand = "ibm" | "vercel" | "linear" | "terrence";
 export type Density = "compact" | "default" | "comfortable";
 export type { A11yLevel };
 

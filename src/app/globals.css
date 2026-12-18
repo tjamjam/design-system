@@ -5,6 +5,7 @@
 @import "../../registry/themes/ibm.css";
 @import "../../registry/themes/vercel.css";
 @import "../../registry/themes/linear.css";
+@import "../../registry/themes/terrence.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -31,6 +32,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-fg: var(--destructive-fg);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -39,6 +41,8 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  /* Hover for filled primary surfaces: 15% toward the page text, so it gains contrast with --primary-foreground. A theme whose primary equals its text sets --primary-hover-toward and --primary-hover-amount. */
+  --color-primary-hover: color-mix(in oklab, var(--primary), var(--primary-hover-toward, var(--foreground)) var(--primary-hover-amount, 15%));
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);

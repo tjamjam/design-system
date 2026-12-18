@@ -34,7 +34,9 @@ Never reference `--chart-N` for status UI, trend indicators, or any "success/war
 
 - Base per-theme: `--success`, `--warning`, `--info`, `--destructive` (each has a light + dark value in every theme file).
 - Auto-derived in both modes: `--{X}-fg`, `--{X}-bg`, `--{X}-border`. Defined once in `globals.css` via `color-mix(...)` against black (light mode) or white (dark mode).
-- **Components should consume only the derived tokens**, not the base. That way a mode swap, theme swap, or Company overlay all look correct with zero per-component dark-mode code.
+- **Components should consume only the derived tokens**, not the base. That way a mode swap, theme swap, or Company overlay all look correct with zero per-component dark-mode code. Destructive text uses `text-destructive-fg`, because plain `text-destructive` fails AA on its own tint.
+- **Filled primary hover is `bg-primary-hover`**: `--primary` mixed 15% toward `--foreground`, which adds contrast with `--primary-foreground`. Never hover with opacity (`bg-primary/80`), which drops white text below AA. A theme whose primary equals its text (Vercel) sets `--primary-hover-toward` and `--primary-hover-amount`.
+- `src/lib/theme-contrast.test.ts` checks every Button and Badge state (rest, hover, tints) in every brand × company × mode. Add a pair there for any new text-on-color state.
 
 Adding a new semantic color: add the base to all three theme files (both light and dark blocks), then add three `color-mix` derivations in `globals.css` (in both `:root` and `.dark`). See the existing `--success` / `--warning` / `--info` blocks as the template.
 

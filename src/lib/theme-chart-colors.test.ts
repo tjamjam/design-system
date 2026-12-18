@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-describe.each(["ibm", "vercel", "linear"])("%s theme chart colors", (theme) => {
+describe.each(["ibm", "vercel", "linear", "terrence"])("%s theme chart colors", (theme) => {
   const css = readFileSync(`registry/themes/${theme}.css`, "utf8");
   const colors = [...css.matchAll(/--chart-[1-5]:\s*([^;]+);/g)].map((m) =>
     m[1].trim().toLowerCase(),
