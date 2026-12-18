@@ -148,8 +148,8 @@ cloned the repo.
 
 ## Release workflow
 
-1. Build: `npm run build:pkg` and confirm `dist/` is current.
-2. Commit all changes. Include `dist/` for source-controlled builds, or rely on the `prepare` script building on consumer install.
+1. Build: `npm run build:pkg` and confirm it succeeds.
+2. Commit all changes. Never commit `dist/`: it is built from your local `companies.ts` and `globals.css`, private presets included. It is gitignored, and the `prepare` script builds it on consumer install. The same applies to `npm pack` tarballs and local production builds, so don't share those while private presets are in place.
 3. Bump `"version"` in `package.json`.
 4. `git tag vX.Y.Z && git push && git push --tags`
 5. In each consumer, `npm install git+ssh://...#vX.Y.Z` pulls the new version.
