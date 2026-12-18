@@ -349,7 +349,7 @@
 /* inlined from ../../registry/themes/terrence.css */
 /* ============================================================
    Terrence Theme
-   Neutrals tinted toward the brand red (OKLCH hue 30, chroma 0.012), signal red (#d13629, darkened in OKLCH from #e74c3c to pass AA), Dolly Pro headings over Lexend body.
+   Neutrals tinted toward the brand red (OKLCH hue 30, chroma 0.012; the three darkest steps 0.008 so dark mode reads near-black, not maroon), signal red (#d13629, darkened in OKLCH from #e74c3c to pass AA), Dolly Pro headings over Lexend body.
    From tfradet.com. Dolly Pro is a licensed font and is not shipped
    here: a consumer that has it sets --font-dolly-pro, otherwise
    headings fall back to Spectral.
@@ -357,25 +357,25 @@
 
 [data-theme="terrence"] {
   --background: #ffffff;
-  --foreground: #1d1615;
+  --foreground: #130f0e;
 
   --card: #ffffff;
-  --card-foreground: #1d1615;
+  --card-foreground: #130f0e;
 
   --popover: #ffffff;
-  --popover-foreground: #1d1615;
+  --popover-foreground: #130f0e;
 
   --primary: #d13629;
   --primary-foreground: #ffffff;
 
   --secondary: #fef3f1;
-  --secondary-foreground: #1d1615;
+  --secondary-foreground: #130f0e;
 
   --muted: #f9efed;
   --muted-foreground: #5a514f;
 
   --accent: #f9efed;
-  --accent-foreground: #1d1615;
+  --accent-foreground: #130f0e;
 
   --success: #198038;
   --warning: #b28600;
@@ -397,11 +397,11 @@
   --radius: 0.5rem;
 
   --sidebar: #fef3f1;
-  --sidebar-foreground: #1d1615;
+  --sidebar-foreground: #130f0e;
   --sidebar-primary: #d13629;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f9efed;
-  --sidebar-accent-foreground: #1d1615;
+  --sidebar-accent-foreground: #130f0e;
   --sidebar-border: #e9dfdd;
   --sidebar-ring: #d13629;
 
@@ -411,25 +411,25 @@
 }
 
 .dark[data-theme="terrence"] {
-  --background: #1d1615;
+  --background: #130f0e;
   --foreground: #fef3f1;
 
-  --card: #241c1b;
+  --card: #1a1514;
   --card-foreground: #fef3f1;
 
-  --popover: #241c1b;
+  --popover: #1a1514;
   --popover-foreground: #fef3f1;
 
   --primary: #ea4f3e;
-  --primary-foreground: #1d1615;
+  --primary-foreground: #130f0e;
 
-  --secondary: #241c1b;
+  --secondary: #1a1514;
   --secondary-foreground: #fef3f1;
 
-  --muted: #2b2322;
+  --muted: #211c1b;
   --muted-foreground: #a99f9d;
 
-  --accent: #2b2322;
+  --accent: #211c1b;
   --accent-foreground: #fef3f1;
 
   --success: #42be65;
@@ -438,7 +438,7 @@
 
   --destructive: #ff8389;
 
-  --border: #2b2322;
+  --border: #211c1b;
   --input: #423a38;
   --ring: #ea4f3e;
 
@@ -448,13 +448,13 @@
   --chart-4: #a56eff;
   --chart-5: #42be65;
 
-  --sidebar: #241c1b;
+  --sidebar: #1a1514;
   --sidebar-foreground: #fef3f1;
   --sidebar-primary: #ea4f3e;
-  --sidebar-primary-foreground: #1d1615;
-  --sidebar-accent: #2b2322;
+  --sidebar-primary-foreground: #130f0e;
+  --sidebar-accent: #211c1b;
   --sidebar-accent-foreground: #fef3f1;
-  --sidebar-border: #2b2322;
+  --sidebar-border: #211c1b;
   --sidebar-ring: #ea4f3e;
 }
 
