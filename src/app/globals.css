@@ -47,6 +47,14 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --text-fluid-xs: var(--fs-xs);
+  --text-fluid-sm: var(--fs-sm);
+  --text-fluid-base: var(--fs-base);
+  --text-fluid-lg: var(--fs-lg);
+  --text-fluid-xl: var(--fs-xl);
+  --text-fluid-2xl: var(--fs-2xl);
+  --text-fluid-3xl: var(--fs-3xl);
+  --text-fluid-4xl: var(--fs-4xl);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -187,6 +195,47 @@ html[data-font="figtree"]          { --font-sans: var(--font-figtree);          
 [data-density="comfortable"] [data-slot="table-head"] { height: 3rem; }
 [data-density="comfortable"] [data-slot="table-cell"] { padding: 0.875rem 0.75rem; }
 [data-density="comfortable"] [data-slot="table-row"] { font-size: 0.9375rem; }
+
+/* ============================================================
+   Fluid type scale (opt-in)
+   ------------------------------------------------------------
+   Each --fs-* step is base * ratio^step, interpolated between a
+   small-viewport scale and a large-viewport scale (--fs-min-vw to
+   --fs-max-vw, unitless rem). Used via text-fluid-{xs..4xl}.
+   Nothing here touches text-xs/sm/base, so components keep their
+   sizes until an app opts in. Density picks the scale; override
+   --fs-min-base etc. in an app to retune every size at once.
+   The viewport span is kept in rem so no length/length division
+   is needed. Needs CSS pow(): Chrome 120, Safari 15.4, Firefox 118.
+   ============================================================ */
+
+:root,
+[data-density] {
+  --fs-min-vw: 20;
+  --fs-max-vw: 90;
+  --fs-min-base: 1;
+  --fs-max-base: 1.125;
+  --fs-min-ratio: 1.125;
+  --fs-max-ratio: 1.2;
+  --fs-xs: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), -2) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), -2) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), -2) - var(--fs-min-base) * pow(var(--fs-min-ratio), -2)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), -2) * 1rem));
+  --fs-sm: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), -1) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), -1) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), -1) - var(--fs-min-base) * pow(var(--fs-min-ratio), -1)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), -1) * 1rem));
+  --fs-base: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 0) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 0) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), 0) - var(--fs-min-base) * pow(var(--fs-min-ratio), 0)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), 0) * 1rem));
+  --fs-lg: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 1) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 1) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), 1) - var(--fs-min-base) * pow(var(--fs-min-ratio), 1)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), 1) * 1rem));
+  --fs-xl: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 2) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 2) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), 2) - var(--fs-min-base) * pow(var(--fs-min-ratio), 2)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), 2) * 1rem));
+  --fs-2xl: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 3) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 3) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), 3) - var(--fs-min-base) * pow(var(--fs-min-ratio), 3)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), 3) * 1rem));
+  --fs-3xl: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 4) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 4) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), 4) - var(--fs-min-base) * pow(var(--fs-min-ratio), 4)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), 4) * 1rem));
+  --fs-4xl: clamp(calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 5) * 1rem), calc(var(--fs-min-base) * pow(var(--fs-min-ratio), 5) * 1rem + (var(--fs-max-base) * pow(var(--fs-max-ratio), 5) - var(--fs-min-base) * pow(var(--fs-min-ratio), 5)) * (100vw - var(--fs-min-vw) * 1rem) / (var(--fs-max-vw) - var(--fs-min-vw))), calc(var(--fs-max-base) * pow(var(--fs-max-ratio), 5) * 1rem));
+}
+
+[data-density="compact"] {
+  --fs-min-base: 0.875;
+  --fs-max-base: 0.9375;
+}
+
+[data-density="comfortable"] {
+  --fs-min-base: 1.0625;
+  --fs-max-base: 1.1875;
+}
 
 /* ============================================================
    Interactive cursor
