@@ -31,6 +31,29 @@ describe("scanLine", () => {
   });
 });
 
+describe("motion rules", () => {
+  it("flags literal durations in Tailwind, CSS and inline styles", () => {
+    expect(scanLine(`className="duration-[300ms]"`)).toEqual(["motion-literal"]);
+    expect(scanLine(`  transition: opacity 0.3s ease;`)).toEqual(["motion-literal"]);
+    expect(scanLine(`style={{ transitionDuration: "250ms" }}`)).toEqual(["motion-literal"]);
+    expect(scanLine(`  animation: spin 1s linear infinite;`)).toEqual(["motion-literal"]);
+  });
+
+  it("allows tokens and declarations without a time literal", () => {
+    expect(scanLine(`className="duration-[var(--motion-duration-base)] duration-fast"`)).toEqual([]);
+    expect(scanLine(`  transition: opacity var(--motion-duration-base) var(--motion-ease-standard);`)).toEqual([]);
+    expect(scanLine(`  transition: none;`)).toEqual([]);
+    expect(scanLine(`  --motion-duration-base: 200ms;`)).toEqual([]);
+  });
+
+  it("flags @keyframes only when the file has no reduced-motion fallback", () => {
+    const bare = `@keyframes spin { to { transform: rotate(1turn) } }`;
+    expect(scanFile(bare, new Set()).map((f) => f.rule)).toEqual(["keyframes-no-reduced"]);
+    const guarded = `${bare}\n@media (prefers-reduced-motion: reduce) { .x { animation: none } }`;
+    expect(scanFile(guarded, new Set())).toEqual([]);
+  });
+});
+
 describe("scanFile", () => {
   const names = new Set(["Button", "Card"]);
 
